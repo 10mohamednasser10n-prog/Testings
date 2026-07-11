@@ -1,0 +1,237 @@
+     CUSTOMERS MODULE — Version 1.0
+     Enterprise CRM screen (dashboard summary, search/filters, list, activity,
+     AI insights) plus a full Customer Profile experience (overview, orders,
+     payments, delivery, analytics, notes, documents, AI assistant). Additive
+     only — every rule composes existing tokens/components (.card, .badge,
+     .btn, .avatar, .progress-bar, .timeline, .empty-state, .skeleton) rather
+     than introducing a parallel design language.
+     ========================================================================== */
+
+  .store-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: var(--radius-md);
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    font-weight: var(--font-weight-bold);
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+  }
+  .store-logo-sm { width: 40px; height: 40px; font-size: var(--font-size-body-sm); border-radius: var(--radius-sm); }
+  .store-logo-md { width: 52px; height: 52px; font-size: var(--font-size-body); }
+  .store-logo-lg { width: 72px; height: 72px; font-size: var(--font-size-section-title); border-radius: var(--radius-lg); }
+
+  .glass-panel {
+    position: relative;
+    background: linear-gradient(160deg, rgba(59, 130, 246, 0.09), rgba(27, 36, 56, 0.72));
+    border: 1px solid rgba(61, 74, 97, 0.6);
+    border-radius: var(--radius-lg);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: var(--shadow-md);
+    padding: var(--space-5);
+  }
+
+  .customer-kpi-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(1, 1fr); }
+  @media (min-width: 640px) { .customer-kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .customer-kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+
+  .customer-filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+  .customer-filter-row select.input { width: auto; min-width: 150px; }
+
+  .customer-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .customer-card-top { display: flex; align-items: flex-start; gap: var(--space-3); }
+  .customer-card-id { color: var(--color-text-tertiary); font-size: var(--font-size-caption); }
+  .customer-card-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border);
+  }
+  .customer-card-meta-item-label { color: var(--color-text-tertiary); font-size: var(--font-size-caption); margin-bottom: 2px; }
+  .customer-card-actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+  .customer-card-actions .btn { flex: 1 1 auto; }
+
+  .customer-table-name-cell { display: flex; align-items: center; gap: var(--space-3); }
+  .customer-table-name-cell .text-caption { margin-top: 1px; }
+
+  .balance-positive { color: var(--color-danger); font-weight: var(--font-weight-semibold); }
+  .balance-zero { color: var(--color-text-secondary); }
+
+  .ai-insight-row {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-primary);
+    margin-bottom: var(--space-2);
+  }
+  .ai-insight-row:last-child { margin-bottom: 0; }
+  .ai-insight-icon {
+    display: flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+    background: var(--color-primary-soft); color: var(--color-primary);
+  }
+  .ai-insight-icon svg { width: 16px; height: 16px; }
+  .ai-insight-body { flex: 1; min-width: 0; }
+
+  .ai-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px var(--space-2);
+    border-radius: var(--radius-full);
+    font-size: 10.5px;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.22), rgba(34, 197, 94, 0.18));
+    color: var(--color-primary);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+  }
+  .ai-badge svg { width: 11px; height: 11px; }
+
+  .profile-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-5);
+  }
+  .profile-hero-info { flex: 1; min-width: 220px; }
+  .profile-hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .profile-hero-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+  }
+  @media (min-width: 768px) { .profile-hero-meta-grid { grid-template-columns: repeat(4, 1fr); } }
+  .profile-hero-meta-label { color: var(--color-text-tertiary); font-size: var(--font-size-caption); margin-bottom: 2px; }
+
+  .profile-tabs {
+    display: flex;
+    gap: var(--space-1);
+    overflow-x: auto;
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--color-border);
+    scrollbar-width: none;
+  }
+  .profile-tabs::-webkit-scrollbar { display: none; }
+  .profile-tab {
+    flex-shrink: 0;
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--font-size-body-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-secondary);
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color var(--duration-base) var(--ease-standard), border-color var(--duration-base) var(--ease-standard);
+  }
+  .profile-tab:hover { color: var(--color-text-primary); }
+  .profile-tab.active { color: var(--color-primary); border-color: var(--color-primary); }
+  .profile-tab-panel[hidden] { display: none; }
+
+  .profile-info-grid { display: grid; grid-template-columns: repeat(1, 1fr); gap: var(--space-4); }
+  @media (min-width: 640px) { .profile-info-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .profile-info-grid { grid-template-columns: repeat(3, 1fr); } }
+  .profile-info-item-label { color: var(--color-text-tertiary); font-size: var(--font-size-caption); margin-bottom: var(--space-1); }
+
+  .health-score-ring {
+    position: relative;
+    width: 84px;
+    height: 84px;
+    flex-shrink: 0;
+  }
+  .health-score-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .health-score-ring circle { fill: none; stroke-width: 7; }
+  .health-score-track { stroke: var(--color-surface); }
+  .health-score-value-fill { stroke-linecap: round; transition: stroke-dashoffset var(--duration-slow) var(--ease-decelerate); }
+  .health-score-label {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .health-score-number { font-size: 1.25rem; font-weight: var(--font-weight-bold); color: var(--color-text-primary); line-height: 1; }
+  .health-score-caption { font-size: 9.5px; color: var(--color-text-tertiary); margin-top: 2px; }
+
+  .mini-bar-row { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); }
+  .mini-bar-row:last-child { margin-bottom: 0; }
+  .mini-bar-label { width: 88px; flex-shrink: 0; font-size: var(--font-size-caption); color: var(--color-text-secondary); }
+  .mini-bar-track { flex: 1; height: 10px; border-radius: var(--radius-full); background: var(--color-surface); overflow: hidden; }
+  .mini-bar-fill { height: 100%; border-radius: var(--radius-full); background: var(--color-primary); width: 0%; transition: width var(--duration-slow) var(--ease-decelerate); }
+  .mini-bar-value { width: 64px; flex-shrink: 0; text-align: right; font-size: var(--font-size-caption); color: var(--color-text-secondary); }
+
+  .note-card {
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    margin-bottom: var(--space-3);
+  }
+  .note-card:last-child { margin-bottom: 0; }
+  .note-card-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-2); }
+
+  .document-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    margin-bottom: var(--space-2);
+  }
+  .document-row:last-child { margin-bottom: 0; }
+  .document-icon {
+    display: flex; align-items: center; justify-content: center;
+    width: 38px; height: 38px; border-radius: var(--radius-md); flex-shrink: 0;
+    background: var(--color-primary-soft); color: var(--color-primary);
+  }
+  .document-icon svg { width: 18px; height: 18px; }
+  .document-row-body { flex: 1; min-width: 0; }
+  .document-upload-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-6) var(--space-4);
+    border-radius: var(--radius-md);
+    border: 1.5px dashed var(--color-border-strong);
+    color: var(--color-text-tertiary);
+    text-align: center;
+    transition: border-color var(--duration-base) var(--ease-standard), background var(--duration-base) var(--ease-standard), color var(--duration-base) var(--ease-standard);
+  }
+  .document-upload-zone:hover { border-color: var(--color-primary); background: var(--color-primary-soft); color: var(--color-primary); }
+  .document-upload-zone svg { width: 24px; height: 24px; }
+
+  .profile-quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .profile-quick-actions .btn { flex: 1 1 auto; min-width: 140px; }
+
+  @media (max-width: 639px) {
+    .customer-card-meta-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Customer list: mobile cards vs desktop table. IDs beat the inline
+     style="display:none" placeholders in the markup (author intent: JS
+     removes those inline styles on first render; this is the steady-state
+     rule that governs every render after that). */
+  #customers-card-list { display: grid; }
+  #customers-table-wrap { display: none; }
+  @media (min-width: 1024px) {
+    #customers-card-list { display: none; }
+    #customers-table-wrap { display: block; }
+  }
