@@ -1,0 +1,606 @@
+/* ==========================================================================
+   DASHBOARD.CSS — Version 2.0
+   Additive only: every rule here composes existing tokens (--color-*,
+   --space-*, --radius-*, --duration-*, --ease-*) and existing primitives
+   (.card, .badge, .btn, .avatar). Nothing in variables/reset/typography/
+   animations/layout/components is redefined or overridden.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Page header — greeting + live date, "New Order" primary action
+   -------------------------------------------------------------------------- */
+.dashboard-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+/* --------------------------------------------------------------------------
+   KPI stat cards
+   -------------------------------------------------------------------------- */
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.stat-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.stat-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+.stat-card-icon svg { width: 22px; height: 22px; }
+
+/* Icon color variants — reuse existing semantic soft/solid color pairs */
+.stat-card-icon.icon-success { background: var(--color-success-soft); color: var(--color-success); }
+.stat-card-icon.icon-warning { background: var(--color-warning-soft); color: var(--color-warning); }
+.stat-card-icon.icon-primary { background: var(--color-primary-soft); color: var(--color-primary); }
+
+.stat-card-value {
+  font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  line-height: var(--line-height-tight);
+  letter-spacing: -0.01em;
+  /* Value is populated + count-animated by dashboard.js; reserve height so
+     layout doesn't jump between "0" and the final formatted number. */
+  min-height: 1.2em;
+}
+
+.stat-card-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.stat-card-trend svg { width: 14px; height: 14px; }
+.stat-card-trend.trend-up { color: var(--color-success); }
+.stat-card-trend.trend-down { color: var(--color-danger); }
+.stat-card-trend.trend-flat { color: var(--color-text-tertiary); }
+
+/* --------------------------------------------------------------------------
+   Chart cards (Sales Overview / Revenue Trend)
+   -------------------------------------------------------------------------- */
+.chart-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+.chart-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-caption);
+  color: var(--color-text-secondary);
+}
+.chart-legend-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.chart-svg-wrap {
+  width: 100%;
+  overflow: visible;
+}
+
+/* Bar chart bars — height is set inline per-bar by JS via a CSS custom
+   property so the transition is compositor-friendly (transform, not height). */
+.bar-chart-bar {
+  fill: var(--color-primary);
+  transform-origin: bottom;
+  transform: scaleY(var(--bar-scale, 0));
+  transition: transform var(--duration-slow) var(--ease-decelerate), fill var(--duration-fast) var(--ease-standard);
+  cursor: pointer;
+}
+.bar-chart-bar:hover { fill: var(--color-primary-hover); }
+.bar-chart-bar:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  fill: var(--color-primary-hover);
+}
+
+.bar-chart-label {
+  fill: var(--color-text-tertiary);
+  font-size: 10px;
+  font-family: var(--font-family);
+}
+
+/* Line chart path — drawn in with a stroke-dash reveal */
+.line-chart-path {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: var(--line-length, 1000);
+  stroke-dashoffset: var(--line-length, 1000);
+  animation: drawLine var(--duration-slow) var(--ease-decelerate) forwards;
+  animation-delay: 200ms;
+}
+.line-chart-area {
+  fill: url(#revenueGradient);
+  opacity: 0;
+  animation: fadeIn var(--duration-slow) var(--ease-decelerate) forwards;
+  animation-delay: 500ms;
+}
+/* Gradient stop color — CSS custom properties work on SVG <stop> elements
+   when styled via a class like this, so the gradient never needs a
+   hardcoded hex the way an inline stop-color="#..." attribute would. */
+.line-chart-gradient-stop { stop-color: var(--color-primary); }
+
+.line-chart-dot {
+  fill: var(--color-bg);
+  stroke: var(--color-primary);
+  stroke-width: 2;
+  cursor: pointer;
+  transition: r var(--duration-fast) var(--ease-standard), fill var(--duration-fast) var(--ease-standard);
+}
+.line-chart-dot:hover { r: 6; fill: var(--color-primary); }
+.line-chart-dot:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  r: 6;
+  fill: var(--color-primary);
+}
+
+@keyframes drawLine {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Chart tooltip — shown on hover/focus of a bar or data point, positioned
+   by JS (left/top set inline per-instance since the anchor point differs
+   for every bar/dot). Kept as a single shared element per chart rather than
+   one per point, so there's no per-point DOM/listener overhead. */
+.chart-tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--font-size-caption);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  transform: translate(-50%, -8px);
+  transition: opacity var(--duration-fast) var(--ease-standard);
+  z-index: var(--z-dropdown);
+}
+.chart-tooltip.is-visible { opacity: 1; }
+/* Positioning context for the tooltip above — these are the actual chart
+   mount points in dashboard.html (#sales-overview-chart / #revenue-trend-chart) */
+#sales-overview-chart,
+#revenue-trend-chart {
+  position: relative;
+}
+
+/* --------------------------------------------------------------------------
+   Data table (Recent Orders)
+   -------------------------------------------------------------------------- */
+.table-wrap {
+  overflow-x: auto;
+  margin: 0 calc(var(--space-5) * -1);
+  padding: 0 var(--space-5);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px; /* forces horizontal scroll instead of column-crush on mobile */
+}
+
+.table th {
+  text-align: left;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: var(--space-3);
+  font-size: var(--font-size-body-sm);
+  color: var(--color-text-secondary);
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.table tbody tr {
+  transition: background var(--duration-fast) var(--ease-standard);
+}
+.table tbody tr:hover { background: var(--color-surface); }
+.table tbody tr:last-child td { border-bottom: none; }
+
+.table-order-id { color: var(--color-text-primary); font-weight: var(--font-weight-medium); }
+
+/* --------------------------------------------------------------------------
+   Timeline (Recent Activity)
+   -------------------------------------------------------------------------- */
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.timeline-item {
+  position: relative;
+  display: flex;
+  gap: var(--space-3);
+}
+
+.timeline-marker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+  z-index: 1;
+}
+.timeline-marker svg { width: 15px; height: 15px; }
+.timeline-marker.marker-success { color: var(--color-success); border-color: var(--color-success); }
+.timeline-marker.marker-warning { color: var(--color-warning); border-color: var(--color-warning); }
+.timeline-marker.marker-primary { color: var(--color-primary); border-color: var(--color-primary); }
+
+/* Connector line between markers, drawn behind them */
+.timeline-item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 32px;
+  left: 15px;
+  width: 1px;
+  height: calc(100% + var(--space-5) - 32px);
+  background: var(--color-border);
+}
+
+.timeline-content { flex: 1; min-width: 0; padding-top: var(--space-1); }
+
+/* --------------------------------------------------------------------------
+   Progress bar (stock levels, performance metrics, warehouse capacity)
+   -------------------------------------------------------------------------- */
+.progress-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.progress-bar-track {
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  width: var(--progress, 0%);
+  transition: width var(--duration-slow) var(--ease-decelerate);
+}
+.progress-bar-fill.fill-success { background: var(--color-success); }
+.progress-bar-fill.fill-warning { background: var(--color-warning); }
+.progress-bar-fill.fill-danger  { background: var(--color-danger); }
+
+/* --------------------------------------------------------------------------
+   Stock rows (Low Stock Alerts) & rank rows (Top Selling Products)
+   Both are real <button> elements (see dashboard.js) so they're natively
+   keyboard-focusable and clickable — no ARIA role/tabindex hacks needed.
+   -------------------------------------------------------------------------- */
+.stock-row, .rank-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+  width: 100%;
+  background: none;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: background var(--duration-fast) var(--ease-standard);
+}
+.stock-row:last-child, .rank-row:last-child { border-bottom: none; padding-bottom: 0; }
+.stock-row:first-child, .rank-row:first-child { padding-top: 0; }
+.stock-row:hover, .rank-row:hover { background: var(--color-surface); }
+.stock-row:active, .rank-row:active { background: var(--color-card-hover); }
+.stock-row:focus-visible, .rank-row:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+  background: var(--color-surface);
+}
+
+.stock-row-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+  flex-shrink: 0;
+}
+.stock-row-icon svg { width: 18px; height: 18px; }
+
+.stock-row-body { flex: 1; min-width: 0; }
+.stock-row-body .progress-bar { margin-top: var(--space-2); }
+
+.rank-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+.rank-badge.rank-1 { background: var(--color-primary-soft); border-color: var(--color-primary); color: var(--color-primary); }
+
+.rank-row-body { flex: 1; min-width: 0; }
+.rank-row-meta { text-align: right; flex-shrink: 0; }
+
+/* --------------------------------------------------------------------------
+   Quick actions
+   -------------------------------------------------------------------------- */
+.quick-action-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+@media (min-width: 640px) {
+  .quick-action-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.quick-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  text-align: left;
+  width: 100%;
+  transition: border-color var(--duration-base) var(--ease-standard),
+              background var(--duration-base) var(--ease-standard),
+              transform var(--duration-base) var(--ease-standard);
+}
+.quick-action:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+  transform: translateY(-2px);
+}
+.quick-action:active { transform: scale(0.97); }
+
+.quick-action-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--color-card);
+  color: var(--color-primary);
+}
+.quick-action-icon svg { width: 18px; height: 18px; }
+.quick-action-label { font-size: var(--font-size-body-sm); font-weight: var(--font-weight-medium); }
+
+/* --------------------------------------------------------------------------
+   Notifications panel
+   -------------------------------------------------------------------------- */
+.notification-list {
+  display: flex;
+  flex-direction: column;
+}
+.notification-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+  position: relative;
+  width: 100%;
+  background: none;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: background var(--duration-fast) var(--ease-standard), opacity var(--duration-base) var(--ease-standard);
+}
+.notification-item:last-child { border-bottom: none; padding-bottom: 0; }
+.notification-item:first-child { padding-top: 0; }
+.notification-item:hover { background: var(--color-surface); }
+.notification-item:active { background: var(--color-card-hover); }
+.notification-item:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+  background: var(--color-surface);
+}
+/* Read notifications recede slightly so unread ones keep visual priority */
+.notification-item.is-read { opacity: 0.6; }
+.notification-item.is-read:hover,
+.notification-item.is-read:focus-visible { opacity: 0.85; }
+
+.notification-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+.notification-icon svg { width: 17px; height: 17px; }
+.notification-icon.icon-success { background: var(--color-success-soft); color: var(--color-success); }
+.notification-icon.icon-warning { background: var(--color-warning-soft); color: var(--color-warning); }
+.notification-icon.icon-primary { background: var(--color-primary-soft); color: var(--color-primary); }
+
+.notification-body { flex: 1; min-width: 0; }
+
+.notification-unread-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  flex-shrink: 0;
+  margin-top: var(--space-2);
+  transition: opacity var(--duration-base) var(--ease-standard), transform var(--duration-base) var(--ease-standard);
+}
+.notification-item.is-read .notification-unread-dot {
+  opacity: 0;
+  transform: scale(0);
+}
+
+/* --------------------------------------------------------------------------
+   Warehouse / inventory summary
+   -------------------------------------------------------------------------- */
+.warehouse-row {
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.warehouse-row:last-child { border-bottom: none; padding-bottom: 0; }
+.warehouse-row:first-child { padding-top: 0; }
+
+.warehouse-row-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+  gap: var(--space-2);
+}
+
+/* --------------------------------------------------------------------------
+   Performance metric cards
+   -------------------------------------------------------------------------- */
+.metric-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.metric-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.metric-card-value {
+  font-size: var(--font-size-page-title);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Empty state — used when a section has no data to show
+   -------------------------------------------------------------------------- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-8) var(--space-4);
+  gap: var(--space-3);
+}
+.empty-state-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text-tertiary);
+}
+.empty-state-icon svg { width: 24px; height: 24px; }
+.empty-state-title { color: var(--color-text-primary); font-weight: var(--font-weight-medium); font-size: var(--font-size-body); }
+
+/* --------------------------------------------------------------------------
+   Skeleton shape helpers — sized to match the real components they stand in
+   for, composed with the existing .skeleton base class from components.css.
+   Used only for the brief initial-load state (see dashboard.js showLoading).
+   -------------------------------------------------------------------------- */
+.skeleton-stat-icon { width: 44px; height: 44px; border-radius: var(--radius-md); }
+.skeleton-chart { width: 100%; height: 160px; border-radius: var(--radius-md); }
+
+/* --------------------------------------------------------------------------
+   Highlight pulse — briefly draws the eye to a card after programmatic
+   navigation to it (currently used by the header bell scrolling to
+   Notifications). Reuses the existing pulseGlow keyframe from
+   animations.css rather than defining a new one.
+   -------------------------------------------------------------------------- */
+.is-highlighted {
+  animation: pulseGlow 1.2s ease-out 2;
+}
+
+/* --------------------------------------------------------------------------
+   Section header helper — title + optional "View all" action, used across
+   every dashboard card that lists items (reuses .card-header + existing
+   .btn-ghost.btn-sm, so no new button style is introduced).
+   -------------------------------------------------------------------------- */
+.section-header-action { flex-shrink: 0; }
+
+/* --------------------------------------------------------------------------
+   Responsive tuning specific to the dashboard's own grids
+   -------------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  /* On tablet the two chart cards stack full-width instead of squeezing
+     side-by-side, since each needs real horizontal room to stay legible. */
+  .chart-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 639px) {
+  .dashboard-header { align-items: flex-start; }
+  .stat-card-value { font-size: 1.5rem; }
+}
+
