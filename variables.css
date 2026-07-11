@@ -1,0 +1,105 @@
+/* ==========================================================================
+   JACKSON WHOLESALE — DESIGN TOKENS
+   Single source of truth for color, type, spacing, radius, shadow & motion.
+   Every other stylesheet should reference these variables, never raw values.
+   ========================================================================== */
+
+:root {
+  /* ---- Color: Surfaces --------------------------------------------- */
+  --color-bg: #0B0F19;          /* App background */
+  --color-surface: #141B2D;     /* Panels, nav, header */
+  --color-card: #1B2438;        /* Cards, modals, elevated surfaces */
+  --color-card-hover: #212C46;  /* Card hover state (derived, kept explicit for perf) */
+
+  /* ---- Color: Brand --------------------------------------------------- */
+  --color-primary: #3B82F6;
+  --color-primary-hover: #2563EB;
+  --color-primary-soft: rgba(59, 130, 246, 0.12);
+
+  /* ---- Color: Semantic -------------------------------------------- */
+  --color-success: #22C55E;
+  --color-success-soft: rgba(34, 197, 94, 0.12);
+  --color-warning: #F59E0B;
+  --color-warning-soft: rgba(245, 158, 11, 0.12);
+  --color-danger: #EF4444;
+  --color-danger-soft: rgba(239, 68, 68, 0.12);
+
+  /* ---- Color: Text -------------------------------------------------- */
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #A3B3C9;
+  --color-text-tertiary: #64748B;
+  --color-text-on-primary: #FFFFFF;
+
+  /* ---- Color: Border -------------------------------------------------- */
+  --color-border: #2D3748;
+  --color-border-strong: #3D4A61;
+
+  /* ---- Typography: Family --------------------------------------------- */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* ---- Typography: Scale (mobile-first, adjusted via clamp) ----------- */
+  --font-size-display: clamp(2rem, 1.6rem + 1.8vw, 2.75rem);
+  --font-size-page-title: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  --font-size-section-title: 1.125rem;
+  --font-size-body: 0.9375rem;
+  --font-size-body-sm: 0.8125rem;
+  --font-size-caption: 0.75rem;
+
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.65;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* ---- Spacing scale (4px base unit) ----------------------------------- */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+
+  /* ---- Radius ----------------------------------------------------------- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 999px;
+
+  /* ---- Shadow (dark UI — soft, low-opacity blacks + faint blue glow) --- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-glow-primary: 0 0 0 3px var(--color-primary-soft);
+
+  /* ---- Motion ------------------------------------------------------------ */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+
+  /* ---- Layout ------------------------------------------------------------ */
+  --header-height: 64px;
+  --bottom-nav-height: 64px;
+  --sidebar-width: 264px;
+  --sidebar-width-collapsed: 76px;
+  --content-max-width: 1280px;
+
+  /* ---- Z-index scale ------------------------------------------------------ */
+  --z-header: 100;
+  --z-sidebar: 90;
+  --z-bottom-nav: 100;
+  --z-dropdown: 200;
+  --z-modal-overlay: 300;
+  --z-modal: 310;
+  --z-toast: 400;
+}
+
