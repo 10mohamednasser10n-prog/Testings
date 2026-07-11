@@ -1,0 +1,283 @@
+  /* ===== Orders / multi-screen module CSS (previously a separate inline block) ===== */
+  /* Wider modal variant for content-heavy dialogs (order details, create/edit
+     order) — a modifier, always paired with .modal, never used alone. */
+  .modal-lg { max-width: 640px; }
+
+  /* CSS BUGFIX: .table-wrap needs overflow-x:auto for horizontal scroll on
+     mobile, but per spec that forces overflow-y to compute as 'auto' too
+     (a box can't be non-visible on one axis and visible on the other) —
+     and .table-wrap has no height cap, so it clips anything that extends
+     past the table's natural bottom edge. The row-action dropdown menu
+     opens downward from its "..." button and is ~190px tall, so it was
+     getting silently cut off for any row in roughly the bottom third of
+     the table. This modifier flips it upward instead; applied by JS
+     (see initRowActions) only when the menu would actually overflow the
+     viewport, not unconditionally. */
+  .dropdown-menu-up {
+    top: auto;
+    bottom: calc(100% + var(--space-2));
+  }
+
+  /* Quantity stepper — used in the Create/Edit Order modal's "Add product" row */
+  .qty-stepper {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .qty-stepper-btn {
+    width: 32px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-secondary);
+    font-size: 1rem;
+    line-height: 1;
+    transition: background var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
+  }
+  .qty-stepper-btn:hover { background: var(--color-surface); color: var(--color-text-primary); }
+  .qty-stepper-value {
+    width: 44px;
+    height: 36px;
+    text-align: center;
+    border: none;
+    border-left: 1px solid var(--color-border);
+    border-right: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-body-sm);
+    -moz-appearance: textfield;
+  }
+  .qty-stepper-value::-webkit-inner-spin-button,
+  .qty-stepper-value::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  /* Product card — used both in the Create/Edit Order modal (interactive,
+     with a remove button) and the read-only Order Details modal (static).
+     Upgraded from a bare bottom-border row into a real bordered card per
+     the "Product Cards" requirement — same class name, same JS usage in
+     both places, purely a visual upgrade. */
+  .order-line-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-2);
+    transition: border-color var(--duration-base) var(--ease-standard);
+  }
+  .order-line-item:last-child { margin-bottom: 0; }
+  .order-line-item:hover { border-color: var(--color-border-strong); }
+  .order-line-item-name { flex: 1; min-width: 0; }
+  .order-line-item-qty { flex-shrink: 0; color: var(--color-text-secondary); font-size: var(--font-size-body-sm); }
+  .order-line-item-total { flex-shrink: 0; width: 76px; text-align: right; }
+  .order-line-item-remove {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-tertiary);
+    border-radius: var(--radius-sm);
+    transition: color var(--duration-fast) var(--ease-standard), background var(--duration-fast) var(--ease-standard);
+  }
+  .order-line-item-remove:hover { color: var(--color-danger); background: var(--color-danger-soft); }
+
+  /* Summary rows (subtotal / tax / discount / grand total) in the order modal */
+  .order-summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-2) 0;
+  }
+
+  /* Order Details modal — simple label/value info grid for customer info */
+  .order-detail-group { margin-bottom: var(--space-5); }
+  .order-detail-group:last-child { margin-bottom: 0; }
+  .order-detail-label { margin-bottom: var(--space-3); }
+  .order-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+  }
+  .order-detail-item-label { color: var(--color-text-tertiary); font-size: var(--font-size-caption); margin-bottom: var(--space-1); }
+
+  @media (max-width: 479px) {
+    .order-detail-grid { grid-template-columns: 1fr; }
+  }
+
+  /* BUGFIX: .content-container's gap:var(--space-6) only applies between its
+     direct children. Wrapping the Overview and Orders content in
+     #page-overview/#page-orders (so they can be shown/hidden as pages) made
+     those two wrapper divs the only direct children — so the spacing between
+     every section *inside* each page collapsed to zero. Restoring it here
+     rather than in layout.css, since this is a consequence of the page-
+     switching structure, not a foundation change.
+
+     CRITICAL FIX: this rule originally applied unconditionally via ID
+     selectors (#page-overview, #page-orders, etc.), which have higher
+     specificity than the browser's default [hidden] { display: none }
+     rule. That meant setting element.hidden = true in JS had NO visual
+     effect at all — every page stayed display:flex and therefore visible,
+     all eight stacked on top of each other in one continuously scrolling
+     document. Adding :not([hidden]) below is what actually makes page
+     switching hide/show anything; without it, this was never a real SPA,
+     just one long page that merely looked like the sections should be
+     separate. */
+  #page-overview:not([hidden]),
+  #page-orders:not([hidden]),
+  #page-products:not([hidden]),
+  #page-inventory:not([hidden]),
+  #page-customers:not([hidden]),
+  #page-invoices:not([hidden]),
+  #page-reports:not([hidden]),
+  #page-settings:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  /* ==========================================================================
+     CSS COMPLETION PASS — fixes four gaps found by auditing every class
+     name used in the HTML/JS against what was actually defined. Each is
+     explained inline below.
+     ========================================================================== */
+
+  /* GAP 5: the Details modal footer grew from 2 buttons (Close, Print) to
+     5 (Close, Edit, Delete, Download PDF, Print) once Edit/Delete/PDF were
+     added. The shared .modal-footer .btn rule (components.css) gives every
+     footer button flex:1, which is right for a 2-button footer but makes a
+     5-button one wrap unpredictably — different rows can end up with
+     different button counts, so buttons end up different widths depending
+     on how the browser happens to wrap them. Scoped to this footer only
+     (via .order-details-footer-btn) rather than changing the shared rule,
+     so Confirm Delete's and Create/Edit's footers are untouched. */
+  .order-details-footer-btn {
+    flex: 1 1 auto;
+    min-width: 132px;
+  }
+  @media (max-width: 479px) {
+    .order-details-footer-btn { flex: 1 1 100%; }
+  }
+
+  /* GAP 1: the Order Timeline (buildStatusTimeline) composes
+     "marker-danger" for Cancelled/Returned orders, reusing the existing
+     .timeline-marker component from dashboard.css — but only
+     marker-success/marker-warning/marker-primary were ever defined there.
+     Cancelled/Returned timelines were rendering with the default grey
+     marker instead of red, inconsistent with those same statuses' red
+     badges everywhere else in the app. Added here rather than in
+     dashboard.css since "danger" is only ever used by this module. */
+  .timeline-marker.marker-danger { color: var(--color-danger); border-color: var(--color-danger); }
+
+  /* GAP 2: the "Add product" row (product select + quantity stepper +
+     Add button) packs three controls into one non-wrapping flex row.
+     On narrow phones the product <select> — which needs to show a full
+     product name — was getting squeezed to an unreadably narrow box next
+     to the two fixed-width controls beside it. Below 480px this stacks
+     the select onto its own line, with the stepper+button wrapping to a
+     second line together. */
+  @media (max-width: 479px) {
+    .order-add-row { flex-wrap: wrap; }
+    .order-add-row select { flex: 1 1 100%; }
+  }
+
+  /* GAP 3: the pagination bar (label + Prev/Next group) used .flex without
+     .flex-wrap. On narrow phones "Showing 1–8 of 18" plus the button group
+     could exceed the available width with nowhere to go — every other
+     control row in this app (the filter toolbar, the modal footers) wraps
+     instead of overflowing, so this brings pagination in line with that. */
+  #orders-pagination { flex-wrap: wrap; row-gap: var(--space-2); }
+  @media (max-width: 479px) {
+    #orders-pagination { justify-content: center; text-align: center; }
+  }
+
+  /* GAP 4: buildInvoiceMarkup() wraps the whole invoice in a
+     .invoice-root div that had no rule at all. Giving it an explicit
+     line-height here (rather than leaving it to inherit whatever the
+     print context defaults to) keeps the printed invoice's paragraph
+     spacing predictable across browsers/print engines. */
+  .invoice-root { line-height: 1.5; }
+
+  /* ==========================================================================
+     PRINT INVOICE — Version 1.0
+     Printing the on-screen dark-themed modal directly would waste ink and
+     look unprofessional on paper, so instead a clean, semantic invoice view
+     is built fresh in JS (see buildInvoiceMarkup/printInvoice) and injected
+     into the DOM only for the moment of printing, then removed afterward.
+     This stylesheet hides literally everything else on the page during
+     print and renders just that injected view on a plain white background,
+     sized for A4. "Download PDF" reuses this exact same flow — there's no
+     separate PDF generation pipeline, it's the browser's native "Save as
+     PDF" print destination, which is the only real client-side path to a
+     PDF without pulling in a library.
+     ========================================================================== */
+  #invoice-print-view { display: none; }
+
+  @media print {
+    @page { size: A4; margin: 16mm; }
+
+    body * { visibility: hidden; }
+    #invoice-print-view, #invoice-print-view * { visibility: visible; }
+
+    #invoice-print-view {
+      display: block;
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      background: #FFFFFF;
+      color: #111111;
+      font-family: var(--font-family);
+      padding: 0;
+    }
+
+    .invoice-letterhead {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      border-bottom: 2px solid #111111;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+    .invoice-brand-mark {
+      width: 40px; height: 40px;
+      border-radius: 6px;
+      background: #111111;
+      color: #FFFFFF;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 15px;
+    }
+    .invoice-company-name { font-weight: 700; font-size: 16px; }
+    .invoice-company-meta { font-size: 11px; color: #444444; }
+    .invoice-title { font-size: 22px; font-weight: 700; text-align: right; }
+    .invoice-meta { font-size: 12px; color: #333333; text-align: right; margin-top: 4px; }
+
+    .invoice-section { margin-bottom: 18px; }
+    .invoice-section-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: #666666; margin-bottom: 6px; }
+    .invoice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .invoice-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .invoice-table th {
+      text-align: left; padding: 6px 8px; border-bottom: 1.5px solid #111111;
+      font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .invoice-table td { padding: 6px 8px; border-bottom: 1px solid #DDDDDD; }
+    .invoice-table td:last-child, .invoice-table th:last-child { text-align: right; }
+
+    .invoice-summary { width: 260px; margin-left: auto; margin-top: 12px; font-size: 12px; }
+    .invoice-summary-row { display: flex; justify-content: space-between; padding: 3px 0; }
+    .invoice-summary-row.total { border-top: 1.5px solid #111111; margin-top: 4px; padding-top: 6px; font-weight: 700; font-size: 14px; }
+
+    .invoice-footer { margin-top: 32px; font-size: 11px; color: #666666; text-align: center; }
+  }
+
+  /* ==========================================================================
