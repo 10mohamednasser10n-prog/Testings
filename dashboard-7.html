@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Dashboard — Jackson Wholesale</title>
+<meta name="description" content="Jackson Wholesale B2B ordering platform — operations dashboard." />
+
+<!-- Tells the browser this UI is dark-only, so native form controls, scrollbars,
+     and autofill don't render with a jarring light-theme default. -->
+<meta name="color-scheme" content="dark" />
+<!-- Matches --color-bg: colors the mobile browser chrome/status bar to match the app. -->
+<meta name="theme-color" content="#0B0F19" />
+
+<!-- Preconnect + Inter typeface -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Design system stylesheets, loaded in dependency order -->
+
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/typography.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/orders.css">
+<link rel="stylesheet" href="css/customers.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ============================== HEADER ============================== -->
+  <header class="app-header">
+    <button class="header-icon-btn header-menu-toggle" data-modal-open="#mobile-drawer" aria-label="Open menu" aria-haspopup="dialog">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+
+    <a href="#" class="header-brand" aria-label="Jackson Wholesale home">
+      <span class="brand-mark">JW</span>
+      <span>Jackson Wholesale</span>
+    </a>
+
+    <div class="header-search search-bar">
+      <svg aria-hidden="true" focusable="false" class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input class="input" type="search" placeholder="Search products, orders, customers…" aria-label="Search">
+      <button class="search-clear" style="display:none" aria-label="Clear search">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="header-actions">
+      <span class="notif-anchor">
+        <button class="header-icon-btn" id="header-notif-bell" aria-label="Notifications">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        </button>
+        <span class="notif-badge" id="header-notif-badge">5</span>
+      </span>
+
+      <div class="dropdown">
+        <button class="avatar avatar-md" data-dropdown-toggle aria-haspopup="menu" aria-expanded="false" aria-label="Account menu">JD
+          <span class="avatar-status"></span>
+        </button>
+        <div class="dropdown-menu" hidden role="menu">
+          <button class="dropdown-item" id="account-my-profile" role="menuitem">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+            My profile
+          </button>
+          <button class="dropdown-item" id="account-settings" role="menuitem">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+            Settings
+          </button>
+          <hr class="divider" style="margin: var(--space-2) 0;">
+          <button class="dropdown-item dropdown-item-danger" id="account-sign-out" role="menuitem">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+            Sign out
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-body">
+
+    <!-- ============================== SIDEBAR (desktop) ============================== -->
+    <aside class="app-sidebar">
+      <nav class="sidebar-nav sidebar-section" aria-label="Primary">
+        <a href="#" class="sidebar-link active" data-route="overview">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          Overview
+        </a>
+        <a href="#" class="sidebar-link" data-route="orders">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.5 7.3 12 12l-8.5-4.7M12 12v9M20.5 7.3 12 3 3.5 7.3v9.4L12 21l8.5-4.3z"/></svg>
+          Orders
+          <span class="badge badge-primary" style="margin-left:auto;">12</span>
+        </a>
+        <a href="#" class="sidebar-link" data-route="products">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+          Products
+        </a>
+        <a href="#" class="sidebar-link" data-route="inventory">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7 12 3 4 7m16 0v10l-8 4m8-14-8 4m0 10-8-4V7m8 14v-10M4 7l8 4"/></svg>
+          Inventory
+        </a>
+        <a href="#" class="sidebar-link" data-route="customers">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Customers
+        </a>
+        <a href="#" class="sidebar-link" data-route="invoices">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
+          Invoices
+        </a>
+        <a href="#" class="sidebar-link" data-route="reports">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-4"/></svg>
+          Reports
+        </a>
+      </nav>
+
+      <nav class="sidebar-nav sidebar-section" aria-label="Account">
+        <div class="text-caption sidebar-section-label">ACCOUNT</div>
+        <a href="#" class="sidebar-link" data-route="settings">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          Settings
+        </a>
+        <a href="#" class="sidebar-link" data-route="support">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.82 1c0 2-3 2-3 4M12 17h.01"/></svg>
+          Support
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="#" class="sidebar-user">
+          <span class="avatar avatar-md">JD</span>
+          <span class="sidebar-user-meta">
+            <span class="text-body-strong">Jordan Davis</span>
+            <span class="text-caption">Baton Rouge Depot</span>
+          </span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ============================== MOBILE DRAWER ============================== -->
+    <div class="modal-overlay" id="mobile-drawer" hidden role="dialog" aria-modal="true" aria-labelledby="mobile-drawer-title" style="align-items:stretch; justify-content:flex-start; padding:0;">
+      <div class="modal" style="max-width:300px; height:100vh; height:100dvh; max-height:100vh; max-height:100dvh; border-radius:0; display:flex; flex-direction:column; animation:slideDown var(--duration-base) var(--ease-decelerate) both;">
+        <div class="modal-header">
+          <span class="header-brand" id="mobile-drawer-title"><span class="brand-mark">JW</span> Jackson Wholesale</span>
+          <button class="modal-close" data-modal-close aria-label="Close menu">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <nav class="sidebar-nav" aria-label="Primary mobile" style="flex:1;">
+          <a href="#" class="sidebar-link active" data-route="overview">Overview</a>
+          <a href="#" class="sidebar-link" data-route="orders">Orders <span class="badge badge-primary" style="margin-left:auto;">12</span></a>
+          <a href="#" class="sidebar-link" data-route="products">Products</a>
+          <a href="#" class="sidebar-link" data-route="inventory">Inventory</a>
+          <a href="#" class="sidebar-link" data-route="customers">Customers</a>
+          <a href="#" class="sidebar-link" data-route="invoices">Invoices</a>
+          <a href="#" class="sidebar-link" data-route="reports">Reports</a>
+          <hr class="divider" style="margin: var(--space-3) 0;">
+          <a href="#" class="sidebar-link" data-route="settings">Settings</a>
+          <a href="#" class="sidebar-link" data-route="support">Support</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- ============================== MAIN CONTENT ============================== -->
+    <main class="app-main">
+      <div class="content-container page-transition">
+
+        <!-- ============================================================
+             PAGE: Overview (existing Dashboard V2.0 content, unchanged)
+             ============================================================ -->
+        <div id="page-overview">
+
+        <!-- ============ PAGE HEADER ============ -->
+        <div class="dashboard-header page-header">
+          <div>
+            <h1 class="text-page-title" id="dashboard-greeting" tabindex="-1">Good morning</h1>
+            <p class="text-body" id="dashboard-date">&nbsp;</p>
+          </div>
+          <button class="btn btn-primary anim-press" data-toast-quick-order>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            New Order
+          </button>
+        </div>
+
+        <!-- ============ KPI CARDS ============ -->
+        <div class="grid grid-4" id="stat-cards" aria-label="Key performance indicators" aria-busy="true"></div>
+
+        <!-- ============ CHARTS ============ -->
+        <div class="grid grid-2 chart-grid">
+          <section class="card anim-slide-up" aria-labelledby="sales-overview-heading">
+            <div class="chart-card-header">
+              <div>
+                <h2 class="text-section-title" id="sales-overview-heading">Sales Overview</h2>
+                <p class="text-caption">Orders placed, last 7 days</p>
+              </div>
+              <div class="chart-legend">
+                <span class="chart-legend-item"><span class="chart-legend-swatch" style="background:var(--color-primary);"></span>Orders</span>
+              </div>
+            </div>
+            <div id="sales-overview-chart" aria-busy="true"></div>
+          </section>
+
+          <section class="card anim-slide-up" aria-labelledby="revenue-trend-heading">
+            <div class="chart-card-header">
+              <div>
+                <h2 class="text-section-title" id="revenue-trend-heading">Revenue Trend</h2>
+                <p class="text-caption">Monthly revenue, last 6 months</p>
+              </div>
+              <div class="chart-legend">
+                <span class="chart-legend-item"><span class="chart-legend-swatch" style="background:var(--color-primary);"></span>Revenue</span>
+              </div>
+            </div>
+            <div id="revenue-trend-chart" aria-busy="true"></div>
+          </section>
+        </div>
+
+        <!-- ============ RECENT ORDERS ============ -->
+        <section class="card anim-slide-up" aria-labelledby="recent-orders-heading">
+          <div class="card-header">
+            <h2 class="text-section-title" id="recent-orders-heading">Recent Orders</h2>
+            <button class="btn btn-ghost btn-sm section-header-action" id="recent-orders-view-all">View all</button>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col">Order</th>
+                  <th scope="col">Customer</th>
+                  <th scope="col">Items</th>
+                  <th scope="col">Total</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Date</th>
+                </tr>
+              </thead>
+              <tbody id="orders-table-body" aria-busy="true"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ============ LOW STOCK / TOP PRODUCTS / ACTIVITY ============ -->
+        <div class="grid grid-3">
+          <section class="card anim-slide-up" aria-labelledby="low-stock-heading">
+            <div class="card-header">
+              <h2 class="text-section-title" id="low-stock-heading">Low Stock Alerts</h2>
+              <button class="btn btn-ghost btn-sm section-header-action" id="low-stock-view-all">View all</button>
+            </div>
+            <div id="low-stock-list"></div>
+          </section>
+
+          <section class="card anim-slide-up" aria-labelledby="top-products-heading">
+            <div class="card-header">
+              <h2 class="text-section-title" id="top-products-heading">Top Selling Products</h2>
+              <button class="btn btn-ghost btn-sm section-header-action" id="top-products-view-all">View all</button>
+            </div>
+            <div id="top-products-list"></div>
+          </section>
+
+          <section class="card anim-slide-up" aria-labelledby="activity-heading">
+            <div class="card-header">
+              <h2 class="text-section-title" id="activity-heading">Recent Activity</h2>
+            </div>
+            <div class="timeline" id="activity-timeline"></div>
+          </section>
+        </div>
+
+        <!-- ============ QUICK ACTIONS / NOTIFICATIONS ============ -->
+        <div class="grid grid-2">
+          <section class="card anim-slide-up" aria-labelledby="quick-actions-heading">
+            <div class="card-header"><h2 class="text-section-title" id="quick-actions-heading">Quick Actions</h2></div>
+            <div class="quick-action-grid" id="quick-actions"></div>
+          </section>
+
+          <section class="card anim-slide-up" id="notifications-section" aria-labelledby="notifications-heading">
+            <div class="card-header">
+              <h2 class="text-section-title" id="notifications-heading">Notifications</h2>
+              <button class="btn btn-ghost btn-sm section-header-action" id="notifications-mark-all-read">Mark all read</button>
+            </div>
+            <div class="notification-list" id="notification-list"></div>
+          </section>
+        </div>
+
+        <!-- ============ WAREHOUSE / PERFORMANCE ============ -->
+        <div class="grid grid-2">
+          <section class="card anim-slide-up" aria-labelledby="warehouse-heading">
+            <div class="card-header"><h2 class="text-section-title" id="warehouse-heading">Warehouse &amp; Inventory Summary</h2></div>
+            <div id="warehouse-list"></div>
+          </section>
+
+          <section aria-labelledby="performance-heading">
+            <h2 class="text-section-title" id="performance-heading" style="margin-bottom: var(--space-4);">Performance Metrics</h2>
+            <div class="grid grid-2" id="performance-list"></div>
+          </section>
+        </div>
+
+        </div><!-- /page-overview -->
+
+        <!-- ============================================================
+             PAGE: Orders (Version 1.0) — hidden by default, toggled by
+             the Orders nav link via the page-switching script at the
+             bottom of this file. Reuses the same header/card/table/
+             stat-card/badge classes as the Overview page throughout.
+             ============================================================ -->
+        <div id="page-orders" hidden>
+
+          <!-- ============ PAGE HEADER ============ -->
+          <div class="dashboard-header page-header">
+            <div>
+              <h1 class="text-page-title" id="orders-page-heading" tabindex="-1">Orders</h1>
+              <p class="text-body">Track, fulfill, and manage every wholesale order in one place.</p>
+            </div>
+            <button class="btn btn-primary anim-press" id="new-order-btn">
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+              New Order
+            </button>
+          </div>
+
+          <!-- ============ STAT CARDS ============ -->
+          <div class="grid grid-4" id="orders-stat-cards" aria-label="Order statistics"></div>
+
+          <!-- ============ SEARCH & FILTERS ============ -->
+          <div class="card anim-slide-up">
+            <div class="flex flex-wrap items-center gap-3" style="margin-bottom: var(--space-3);">
+              <div class="search-bar" style="flex:1; min-width:220px;">
+                <svg aria-hidden="true" focusable="false" class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                <input class="input" type="search" id="orders-search" placeholder="Search by order ID, customer, or product…" aria-label="Search orders">
+                <button class="search-clear" id="orders-search-clear" style="display:none" aria-label="Clear search">
+                  <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+              </div>
+
+              <button class="btn btn-secondary" id="orders-export-btn">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                Export
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <select class="input" id="orders-status-filter" style="width:auto; min-width:150px;" aria-label="Filter by order status">
+                <option value="all">All statuses</option>
+                <option value="pending">Pending</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="processing">Processing</option>
+                <option value="packed">Packed</option>
+                <option value="ready-for-pickup">Ready for pickup</option>
+                <option value="in-transit">In transit</option>
+                <option value="delivered">Delivered</option>
+                <option value="backordered">Backordered</option>
+                <option value="cancelled">Cancelled</option>
+                <option value="returned">Returned</option>
+              </select>
+
+              <select class="input" id="orders-payment-filter" style="width:auto; min-width:150px;" aria-label="Filter by payment status">
+                <option value="all">All payment statuses</option>
+                <option value="paid">Paid</option>
+                <option value="unpaid">Unpaid</option>
+                <option value="partial">Partial</option>
+                <option value="refunded">Refunded</option>
+              </select>
+
+              <select class="input" id="orders-date-filter" style="width:auto; min-width:140px;" aria-label="Filter by date">
+                <option value="all">All time</option>
+                <option value="today">Today</option>
+                <option value="7">Last 7 days</option>
+                <option value="30">Last 30 days</option>
+              </select>
+
+              <select class="input" id="orders-customer-filter" style="width:auto; min-width:170px;" aria-label="Filter by customer"></select>
+
+              <select class="input" id="orders-rep-filter" style="width:auto; min-width:160px;" aria-label="Filter by sales representative"></select>
+
+              <select class="input" id="orders-sort" style="width:auto; min-width:170px;" aria-label="Sort orders">
+                <option value="date-desc">Newest first</option>
+                <option value="date-asc">Oldest first</option>
+                <option value="total-desc">Total: high to low</option>
+                <option value="total-asc">Total: low to high</option>
+                <option value="customer-asc">Customer name: A–Z</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- ============ ORDERS TABLE ============ -->
+          <section class="card anim-slide-up" aria-labelledby="orders-table-heading">
+            <div class="card-header">
+              <h2 class="text-section-title" id="orders-table-heading">All Orders</h2>
+              <span class="text-caption" id="orders-count-label"></span>
+            </div>
+            <div class="table-wrap" id="orders-table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th scope="col">Order</th>
+                    <th scope="col">Customer</th>
+                    <th scope="col">Products</th>
+                    <th scope="col">Qty</th>
+                    <th scope="col">Total</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Payment</th>
+                    <th scope="col">Order date</th>
+                    <th scope="col">Delivery date</th>
+                    <th scope="col">Sales rep</th>
+                    <th scope="col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="orders-full-table-body"></tbody>
+              </table>
+            </div>
+            <div id="orders-empty-state"></div>
+            <div class="flex items-center justify-between gap-3" id="orders-pagination" style="margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--color-border);">
+              <span class="text-caption" id="orders-pagination-label"></span>
+              <div class="flex items-center gap-2">
+                <button class="btn btn-secondary btn-sm" id="orders-page-prev" type="button">Previous</button>
+                <span class="text-caption" id="orders-page-indicator"></span>
+                <button class="btn btn-secondary btn-sm" id="orders-page-next" type="button">Next</button>
+              </div>
+            </div>
+          </section>
+
+        </div><!-- /page-orders -->
+
+        <!-- ============================================================
+             PLACEHOLDER SCREENS — Products / Inventory / Invoices /
+             Reports / Settings. Each is a real, dedicated page
+             container (not a toast-and-stay-put), so navigating to it
+             behaves exactly like the built-out screens: hide/show,
+             active-nav sync, focus management, and transition all apply
+             identically. Content is a single honest empty state for V1;
+             building out full CRUD for each of these is future-phase work.
+             To add a new module later: copy one of these blocks, give it
+             a unique id="page-<route>", and register that id in the
+             PAGE_IDS map in the script below — showPage() needs no other
+             changes to support it.
+             ============================================================ -->
+        <div id="page-products" hidden>
+          <div class="page-header">
+            <h1 class="text-page-title" id="products-page-heading" tabindex="-1">Products</h1>
+            <p class="text-body">Manage your full product catalog, pricing, and categories.</p>
+          </div>
+          <div class="card anim-slide-up">
+            <div class="empty-state">
+              <div class="empty-state-icon">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+              </div>
+              <div class="empty-state-title">The Products module is coming in a future phase</div>
+              <p class="text-caption">Catalog management, pricing tiers, and product images will live here.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="page-inventory" hidden>
+          <div class="page-header">
+            <h1 class="text-page-title" id="inventory-page-heading" tabindex="-1">Inventory</h1>
+            <p class="text-body">Track stock levels, reorder points, and warehouse allocation.</p>
+          </div>
+          <div class="card anim-slide-up">
+            <div class="empty-state">
+              <div class="empty-state-icon">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7 12 3 4 7m16 0v10l-8 4m8-14-8 4m0 10-8-4V7m8 14v-10M4 7l8 4"/></svg>
+              </div>
+              <div class="empty-state-title">The Inventory module is coming in a future phase</div>
+              <p class="text-caption">Real-time stock counts across all depots will live here.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="page-customers" hidden>
+
+          <!-- ============ PAGE HEADER ============ -->
+          <div class="dashboard-header page-header">
+            <div>
+              <h1 class="text-page-title" id="customers-page-heading" tabindex="-1">Customers</h1>
+              <p class="text-body">Manage every approved wholesale account across Mississippi &amp; Louisiana.</p>
+            </div>
+            <button class="btn btn-primary anim-press" id="customers-add-btn">
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg>
+              New Customer
+            </button>
+          </div>
+
+          <!-- ============ KPI SUMMARY ============ -->
+          <div class="glass-panel anim-slide-up">
+            <div class="customer-kpi-grid" id="customer-kpi-cards" aria-label="Customer key performance indicators"></div>
+          </div>
+
+          <!-- ============ SEARCH & FILTERS ============ -->
+          <div class="card anim-slide-up">
+            <div class="search-bar" style="margin-bottom: var(--space-3);">
+              <svg aria-hidden="true" focusable="false" class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+              <input class="input" type="search" id="customers-search" placeholder="Search by store name, customer ID, owner, or phone…" aria-label="Search customers">
+              <button class="search-clear" id="customers-search-clear" style="display:none" aria-label="Clear search">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+
+            <div class="customer-filter-row">
+              <select class="input" id="customers-city-filter" aria-label="Filter by city"></select>
+              <select class="input" id="customers-day-filter" aria-label="Filter by delivery day">
+                <option value="all">All delivery days</option>
+                <option value="Monday">Monday</option>
+                <option value="Tuesday">Tuesday</option>
+                <option value="Wednesday">Wednesday</option>
+                <option value="Thursday">Thursday</option>
+                <option value="Friday">Friday</option>
+              </select>
+              <select class="input" id="customers-rep-filter" aria-label="Filter by sales representative"></select>
+              <select class="input" id="customers-status-filter" aria-label="Filter by account status">
+                <option value="all">All statuses</option>
+                <option value="active">Active</option>
+                <option value="pending">Pending approval</option>
+                <option value="on-hold">On hold</option>
+                <option value="inactive">Inactive</option>
+              </select>
+              <select class="input" id="customers-balance-filter" aria-label="Filter by outstanding balance">
+                <option value="all">Any balance</option>
+                <option value="has-balance">Has outstanding balance</option>
+                <option value="none">No balance due</option>
+                <option value="over-1000">Over $1,000 due</option>
+              </select>
+              <select class="input" id="customers-sort" aria-label="Sort customers">
+                <option value="name-asc">Store name: A–Z</option>
+                <option value="balance-desc">Balance: high to low</option>
+                <option value="last-order-desc">Most recent order</option>
+                <option value="customer-since-desc">Newest account</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- ============ CUSTOMER LIST ============ -->
+          <section class="card anim-slide-up" aria-labelledby="customers-list-heading">
+            <div class="card-header">
+              <h2 class="text-section-title" id="customers-list-heading">All Customers</h2>
+              <span class="text-caption" id="customers-count-label"></span>
+            </div>
+
+            <!-- Mobile: card list -->
+            <div id="customers-card-list" class="grid grid-2"></div>
+
+            <!-- Desktop: data table -->
+            <div class="table-wrap" id="customers-table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th scope="col">Store</th>
+                    <th scope="col">Customer ID</th>
+                    <th scope="col">Owner / Manager</th>
+                    <th scope="col">City</th>
+                    <th scope="col">Delivery Day</th>
+                    <th scope="col">Sales Rep</th>
+                    <th scope="col">Last Order</th>
+                    <th scope="col">Balance</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="customers-table-body"></tbody>
+              </table>
+            </div>
+
+            <div id="customers-empty-state"></div>
+          </section>
+
+          <!-- ============ ACTIVITY / AI INSIGHTS ============ -->
+          <div class="grid grid-2">
+            <section class="card anim-slide-up" aria-labelledby="customer-activity-heading">
+              <div class="card-header">
+                <h2 class="text-section-title" id="customer-activity-heading">Recent Customer Activity</h2>
+              </div>
+              <div class="timeline" id="customer-activity-timeline"></div>
+            </section>
+
+            <section class="card anim-slide-up" aria-labelledby="customer-ai-heading">
+              <div class="card-header">
+                <div class="flex items-center gap-2">
+                  <h2 class="text-section-title" id="customer-ai-heading">AI Insights</h2>
+                  <span class="ai-badge">
+                    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.6 5.6L19 9l-5.4 1.4L12 16l-1.6-5.6L5 9l5.4-1.4L12 2z"/></svg>
+                    AI
+                  </span>
+                </div>
+              </div>
+              <div id="customer-ai-insights"></div>
+            </section>
+          </div>
+
+        </div><!-- /page-customers -->
+
+        <div id="page-invoices" hidden>
+          <div class="page-header">
+            <h1 class="text-page-title" id="invoices-page-heading" tabindex="-1">Invoices</h1>
+            <p class="text-body">Generate, send, and track payment status for every invoice.</p>
+          </div>
+          <div class="card anim-slide-up">
+            <div class="empty-state">
+              <div class="empty-state-icon">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
+              </div>
+              <div class="empty-state-title">The Invoices module is coming in a future phase</div>
+              <p class="text-caption">Standalone invoice generation is on the roadmap — for now, printable invoices are available from any order's details.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="page-reports" hidden>
+          <div class="page-header">
+            <h1 class="text-page-title" id="reports-page-heading" tabindex="-1">Reports</h1>
+            <p class="text-body">Sales trends, customer performance, and custom exports.</p>
+          </div>
+          <div class="card anim-slide-up">
+            <div class="empty-state">
+              <div class="empty-state-icon">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-4"/></svg>
+              </div>
+              <div class="empty-state-title">The Reports module is coming in a future phase</div>
+              <p class="text-caption">Deeper analytics beyond the Dashboard's summary charts will live here.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="page-settings" hidden>
+          <div class="page-header">
+            <h1 class="text-page-title" id="settings-page-heading" tabindex="-1">Settings</h1>
+            <p class="text-body">Manage your account, team, and platform preferences.</p>
+          </div>
+          <div class="card anim-slide-up">
+            <div class="empty-state">
+              <div class="empty-state-icon">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+              </div>
+              <div class="empty-state-title">The Settings module is coming in a future phase</div>
+              <p class="text-caption">Account details, team members, and notification preferences will live here.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ============================== ORDER DETAILS MODAL ============================== -->
+  <div class="modal-overlay" id="order-details-modal" hidden role="dialog" aria-modal="true" aria-labelledby="order-details-title">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 class="text-section-title" id="order-details-title">Order details</h3>
+        <button class="modal-close" data-modal-close aria-label="Close">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="order-details-body"></div>
+      <div class="modal-footer" style="flex-wrap: wrap;">
+        <button class="btn btn-secondary btn-sm order-details-footer-btn" data-modal-close>Close</button>
+        <button class="btn btn-secondary btn-sm order-details-footer-btn" id="order-details-edit-btn">Edit Order</button>
+        <button class="btn btn-danger btn-sm order-details-footer-btn" id="order-details-delete-btn">Delete</button>
+        <button class="btn btn-secondary btn-sm order-details-footer-btn" id="order-details-pdf-btn">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          Download PDF
+        </button>
+        <button class="btn btn-primary btn-sm order-details-footer-btn" id="order-details-print-btn">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Print Invoice
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================== CREATE / EDIT ORDER MODAL ============================== -->
+  <div class="modal-overlay" id="order-modal" hidden role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 class="text-section-title" id="order-modal-title">New order</h3>
+        <button class="modal-close" data-modal-close aria-label="Close">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="order-form" novalidate>
+          <div class="grid grid-2">
+            <div class="field">
+              <label class="field-label" for="order-customer">Customer</label>
+              <select class="input" id="order-customer" required></select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="order-sales-rep">Sales representative</label>
+              <select class="input" id="order-sales-rep" required></select>
+            </div>
+          </div>
+
+          <!-- Order/payment status — only meaningful once an order exists,
+               so this section is hidden entirely while creating a new one
+               (new orders always start at Pending / Unpaid). -->
+          <div class="grid grid-2" id="order-status-fields" hidden style="margin-top: var(--space-4);">
+            <div class="field">
+              <label class="field-label" for="order-status-select">Order status</label>
+              <select class="input" id="order-status-select"></select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="order-payment-select">Payment status</label>
+              <select class="input" id="order-payment-select"></select>
+            </div>
+          </div>
+
+          <div class="grid grid-2" style="margin-top: var(--space-4);">
+            <div class="field">
+              <label class="field-label" for="order-date-input">Order date</label>
+              <input class="input" type="date" id="order-date-input" required>
+            </div>
+            <div class="field">
+              <label class="field-label" for="order-delivery-date-input">Delivery date</label>
+              <input class="input" type="date" id="order-delivery-date-input">
+              <span class="field-hint">Leave blank if not yet scheduled.</span>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top: var(--space-4);">
+            <label class="field-label" for="order-product-select">Add product</label>
+            <div class="flex gap-2 items-center order-add-row">
+              <select class="input" id="order-product-select" style="flex:1;"></select>
+              <div class="qty-stepper">
+                <button type="button" class="qty-stepper-btn" id="order-qty-minus" aria-label="Decrease quantity">&minus;</button>
+                <input type="number" class="qty-stepper-value" id="order-qty-input" value="1" min="1" aria-label="Quantity">
+                <button type="button" class="qty-stepper-btn" id="order-qty-plus" aria-label="Increase quantity">+</button>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="order-add-item-btn">Add</button>
+            </div>
+            <span class="field-hint" id="order-item-hint"></span>
+          </div>
+
+          <div id="order-items-list" style="margin-top: var(--space-4);" aria-live="polite"></div>
+
+          <div style="margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--color-border);">
+            <div class="order-summary-row"><span class="text-body">Subtotal</span><span class="text-body-strong" id="order-subtotal">$0.00</span></div>
+            <div class="order-summary-row"><span class="text-body">Tax (7%)</span><span class="text-body-strong" id="order-tax">$0.00</span></div>
+            <div class="order-summary-row">
+              <label class="text-body" for="order-discount">Discount ($)</label>
+              <input class="input" type="number" id="order-discount" min="0" step="0.01" value="0" style="width:110px; height:36px; text-align:right;">
+            </div>
+            <div class="order-summary-row" style="margin-top: var(--space-2); padding-top: var(--space-2); border-top: 1px solid var(--color-border);">
+              <span class="text-section-title">Grand total</span><span class="text-section-title" id="order-grand-total">$0.00</span>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top: var(--space-4);">
+            <label class="field-label" for="order-notes">Notes</label>
+            <textarea class="input" id="order-notes" rows="3" style="height:auto; resize:vertical; padding-top:var(--space-3);" placeholder="Delivery instructions, special requests, etc."></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-modal-close>Cancel</button>
+        <button class="btn btn-primary" id="order-save-btn">Save Order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================== CONFIRM DELETE MODAL ============================== -->
+  <div class="modal-overlay" id="confirm-delete-modal" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-delete-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="text-section-title" id="confirm-delete-title">Delete order?</h3>
+        <button class="modal-close" data-modal-close aria-label="Close">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="text-body">This will permanently remove <strong id="confirm-delete-order-id"></strong> from your orders. This can't be undone.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-modal-close>Cancel</button>
+        <button class="btn btn-danger" id="confirm-delete-btn">Delete order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================== CUSTOMER PROFILE MODAL ============================== -->
+  <div class="modal-overlay" id="customer-profile-modal" hidden role="dialog" aria-modal="true" aria-labelledby="customer-profile-title" style="align-items:stretch; justify-content:flex-start; padding:0;">
+    <div class="modal" style="max-width:920px; width:100%; height:100vh; height:100dvh; max-height:100vh; max-height:100dvh; border-radius:0; margin:0 auto; display:flex; flex-direction:column;">
+      <div class="modal-header">
+        <h3 class="text-section-title" id="customer-profile-title">Customer profile</h3>
+        <button class="modal-close" data-modal-close aria-label="Close">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="customer-profile-body" style="flex:1; overflow-y:auto; margin-bottom:0;"></div>
+    </div>
+  </div>
+
+  <!-- ============================== RECORD PAYMENT MODAL ============================== -->
+  <div class="modal-overlay" id="record-payment-modal" hidden role="dialog" aria-modal="true" aria-labelledby="record-payment-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="text-section-title" id="record-payment-title">Record payment</h3>
+        <button class="modal-close" data-modal-close aria-label="Close">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="text-body" style="margin-bottom: var(--space-4);">Recording a payment for <strong id="record-payment-customer-name">—</strong>. Outstanding balance: <strong id="record-payment-balance">$0.00</strong></p>
+        <div class="field">
+          <label class="field-label" for="record-payment-amount">Payment amount ($)</label>
+          <input class="input" type="number" id="record-payment-amount" min="0" step="0.01" placeholder="0.00">
+        </div>
+        <div class="field" style="margin-top: var(--space-4);">
+          <label class="field-label" for="record-payment-method">Payment method</label>
+          <select class="input" id="record-payment-method">
+            <option value="ACH Transfer">ACH Transfer</option>
+            <option value="Company Check">Company Check</option>
+            <option value="Credit Card">Credit Card</option>
+            <option value="Cash">Cash</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-modal-close>Cancel</button>
+        <button class="btn btn-primary" id="record-payment-save-btn">Record Payment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================== ADD / EDIT CUSTOMER NOTE MODAL ============================== -->
+  <div class="modal-overlay" id="customer-note-modal" hidden role="dialog" aria-modal="true" aria-labelledby="customer-note-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="text-section-title" id="customer-note-title">Add note</h3>
+        <button class="modal-close" data-modal-close aria-label="Close">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label class="field-label" for="customer-note-text">Note</label>
+          <textarea class="input" id="customer-note-text" rows="4" style="height:auto; resize:vertical; padding-top:var(--space-3);" placeholder="e.g. Call before delivery — manager prefers mornings."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-modal-close>Cancel</button>
+        <button class="btn btn-primary" id="customer-note-save-btn">Save Note</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================== ADD / EDIT CUSTOMER MODAL ============================== -->
+  <div class="modal-overlay" id="customer-form-modal" hidden role="dialog" aria-modal="true" aria-labelledby="customer-form-title">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 class="text-section-title" id="customer-form-title">New customer</h3>
+        <button class="modal-close" data-modal-close aria-label="Close">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="customer-form" novalidate>
+          <div class="grid grid-2">
+            <div class="field">
+              <label class="field-label" for="customer-form-name">Store name</label>
+              <input class="input" type="text" id="customer-form-name" required placeholder="e.g. Delta Fuel & Mart">
+            </div>
+            <div class="field">
+              <label class="field-label" for="customer-form-owner">Owner / Manager</label>
+              <input class="input" type="text" id="customer-form-owner" required placeholder="e.g. Robert Ellis">
+            </div>
+          </div>
+          <div class="grid grid-2" style="margin-top: var(--space-4);">
+            <div class="field">
+              <label class="field-label" for="customer-form-phone">Phone</label>
+              <input class="input" type="tel" id="customer-form-phone" required placeholder="(225) 555-0100">
+            </div>
+            <div class="field">
+              <label class="field-label" for="customer-form-email">Email</label>
+              <input class="input" type="email" id="customer-form-email" required placeholder="orders@store.com">
+            </div>
+          </div>
+          <div class="grid grid-2" style="margin-top: var(--space-4);">
+            <div class="field">
+              <label class="field-label" for="customer-form-city">City</label>
+              <input class="input" type="text" id="customer-form-city" required placeholder="e.g. Baton Rouge">
+            </div>
+            <div class="field">
+              <label class="field-label" for="customer-form-state">State</label>
+              <select class="input" id="customer-form-state" required>
+                <option value="LA">Louisiana</option>
+                <option value="MS">Mississippi</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" style="margin-top: var(--space-4);">
+            <label class="field-label" for="customer-form-address">Delivery address</label>
+            <input class="input" type="text" id="customer-form-address" required placeholder="Street address">
+          </div>
+          <div class="grid grid-2" style="margin-top: var(--space-4);">
+            <div class="field">
+              <label class="field-label" for="customer-form-day">Delivery day</label>
+              <select class="input" id="customer-form-day">
+                <option value="Monday">Monday</option>
+                <option value="Tuesday">Tuesday</option>
+                <option value="Wednesday">Wednesday</option>
+                <option value="Thursday">Thursday</option>
+                <option value="Friday">Friday</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="customer-form-rep">Sales representative</label>
+              <select class="input" id="customer-form-rep"></select>
+            </div>
+          </div>
+          <div class="grid grid-2" style="margin-top: var(--space-4);">
+            <div class="field">
+              <label class="field-label" for="customer-form-credit-limit">Credit limit ($)</label>
+              <input class="input" type="number" id="customer-form-credit-limit" min="0" step="100" value="5000">
+            </div>
+            <div class="field">
+              <label class="field-label" for="customer-form-status">Account status</label>
+              <select class="input" id="customer-form-status">
+                <option value="active">Active</option>
+                <option value="pending">Pending approval</option>
+                <option value="on-hold">On hold</option>
+                <option value="inactive">Inactive</option>
+              </select>
+            </div>
+          </div>
+          <span class="field-hint" id="customer-form-hint"></span>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-modal-close>Cancel</button>
+        <button class="btn btn-primary" id="customer-form-save-btn">Save Customer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================== BOTTOM NAV (mobile) ============================== -->
+  <nav class="bottom-nav" aria-label="Primary">
+    <a href="#" class="bottom-nav-link active" data-route="overview">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>Overview</span>
+    </a>
+    <a href="#" class="bottom-nav-link" data-route="orders">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.5 7.3 12 12l-8.5-4.7M12 12v9M20.5 7.3 12 3 3.5 7.3v9.4L12 21l8.5-4.3z"/></svg>
+      <span>Orders</span>
+    </a>
+    <a href="#" class="bottom-nav-link" data-route="products">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+      <span>Products</span>
+    </a>
+    <a href="#" class="bottom-nav-link" data-route="invoices">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
+      <span>Invoices</span>
+    </a>
+    <a href="#" class="bottom-nav-link" data-route="settings">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+      <span>Settings</span>
+    </a>
+  </nav>
+
+</div>
+
+<!-- Design-system scripts, loaded in dependency order. orders.js depends on
+     components.js (Toast, Modal, Dropdown) and main.js (which already calls
+     Modal.init()/Dropdown.init()/initSearchBars()); customers.js depends on
+     the same plus orders.js's page-switching. -->
+
+<script src="js/components.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/orders.js"></script>
+<script src="js/customers.js"></script>
+</body>
+</html>
